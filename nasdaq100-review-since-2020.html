@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>纳斯达克100指数 2020年以来走势回顾</title>
+<script src="https://cdn.jsdelivr.net/npm/echarts@5/dist/echarts.min.js"></script>
+<style>
+  :root{--bg:#f5f7fa;--card:#ffffff;--ink:#1c2530;--sub:#5b6875;--line:#e3e8ee;--navy:#1b3a5c;--up:#d64545;--down:#1f9d6b;--accent:#c8963e}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Microsoft YaHei",sans-serif;line-height:1.7}
+  .wrap{max-width:1080px;margin:0 auto;padding:32px 24px 64px}
+  header{border-bottom:3px solid var(--navy);padding-bottom:18px;margin-bottom:26px}
+  h1{font-size:27px;margin:0 0 8px;letter-spacing:.5px}
+  .meta{color:var(--sub);font-size:13px}
+  .badge{display:inline-block;background:#fff4e2;color:#9a6511;border:1px solid #f0d9ae;border-radius:4px;padding:2px 9px;font-size:12px;margin-left:8px}
+  h2{font-size:19px;margin:34px 0 14px;padding-left:11px;border-left:4px solid var(--navy)}
+  h3{font-size:15px;margin:20px 0 10px;color:var(--navy)}
+  p{margin:10px 0}
+  .tldr{background:var(--card);border:1px solid var(--line);border-top:4px solid var(--navy);border-radius:8px;padding:20px 22px;box-shadow:0 2px 10px rgba(20,40,70,.05)}
+  .tldr .lead{font-size:16px;font-weight:600;margin:0 0 14px}
+  .kpis{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-top:6px}
+  .kpi{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:14px 12px;text-align:center}
+  .kpi .v{font-size:23px;font-weight:700;letter-spacing:-.5px}
+  .kpi .l{font-size:12px;color:var(--sub);margin-top:4px}
+  .up{color:var(--up)} .down{color:var(--down)} .neutral{color:var(--navy)}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:18px 20px;margin:14px 0;box-shadow:0 2px 10px rgba(20,40,70,.04)}
+  .chart{width:100%;height:380px}
+  .chart-sm{width:100%;height:300px}
+  table{width:100%;border-collapse:collapse;font-size:13px}
+  th,td{padding:9px 10px;border-bottom:1px solid var(--line);text-align:right}
+  th{background:#f0f3f7;color:var(--navy);font-weight:600;text-align:right}
+  th:first-child,td:first-child{text-align:left}
+  td.txt{text-align:left;color:var(--sub)}
+  .src{font-size:11.5px;color:#8a95a1;margin-top:9px}
+  .toggle{float:right;font-size:12px}
+  .toggle button{border:1px solid var(--line);background:#fff;color:var(--sub);padding:4px 12px;cursor:pointer;border-radius:4px;margin-left:4px}
+  .toggle button.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+  .chain{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:10px 0}
+  .node{background:#eef3f8;border:1px solid #d4e0ec;border-radius:6px;padding:8px 12px;font-size:13px;color:var(--navy)}
+  .node.hot{background:#fdf0ef;border-color:#f0cdc9;color:#a83b36}
+  .arrow{color:#9aa7b4;font-size:16px}
+  .note{background:#fffaf0;border-left:4px solid var(--accent);padding:12px 16px;font-size:13.5px;margin:14px 0;border-radius:0 6px 6px 0}
+  .risk{background:#f6fbf8;border-left:4px solid var(--down);padding:12px 16px;font-size:13.5px;margin:14px 0;border-radius:0 6px 6px 0}
+  ul{margin:8px 0 8px 20px;padding:0} li{margin:5px 0;font-size:14px}
+  .foot{margin-top:36px;padding-top:16px;border-top:1px solid var(--line);font-size:12px;color:var(--sub)}
+  .disc{background:#eef1f5;border-radius:6px;padding:14px 16px;font-size:12.5px;color:#4a5561;margin-top:18px}
+  @media(max-width:760px){.kpis{grid-template-columns:repeat(2,1fr)}.wrap{padding:18px 14px 40px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <h1>纳斯达克100指数（NDX）2020年以来走势回顾</h1>
+  <div class="meta">数据区间：2019-12-31 — 2026-12-14（日K）｜行情来源：腾讯自选股 westock-mcp｜口径：价格指数，不含股息<span class="badge">2026-12-14 为美东盘中快照，非最终收盘</span></div>
+</header>
+
+<div class="tldr">
+  <p class="lead">一句话结论：这不是一段单边上涨，而是"流动性牛 → 加息熊 → AI 产业牛 → 高波动验证期"四段行情。7 年涨了 3 倍，但涨幅高度集中在 2020 与 2023 两年，中间夹着一次 -35.6% 的深度回撤，当前又从 2026 年 10 月高点回落近 15%。</p>
+  <div class="kpis">
+    <div class="kpi"><div class="v up">+204.27%</div><div class="l">2019末 → 2026-12-14 累计</div></div>
+    <div class="kpi"><div class="v neutral">17.35%</div><div class="l">年化复合（6.95年）</div></div>
+    <div class="kpi"><div class="v down">-35.56%</div><div class="l">最大回撤（收盘口径）</div></div>
+    <div class="kpi"><div class="v down">-14.90%</div><div class="l">距 2026-10-06 峰值</div></div>
+    <div class="kpi"><div class="v neutral">60.2%</div><div class="l">月度上涨占比（83个月）</div></div>
+  </div>
+  <p class="src">数据来源：腾讯自选股 westock-mcp `data_kline`（us.NDX 日K，1758 个交易日）、`data_quote`（us.NDX，2026-12-14）；累计/年化/回撤/胜率均由该日K序列计算。当前北京时间 2026-12-14 23:34，对应美东冬令时 10:34，美股处于盘中；最近一个完整收盘为 2026-12-11 的 26,312.85 点（Nasdaq 官网 NDX History，2026-12-11）。</p>
+</div>
+
+<h2>一、整体走势：三级台阶 + 一次深坑</h2>
+<div class="card">
+  <div id="chartTrend" class="chart"></div>
+  <p class="src">月度最后一个交易日收盘点位，共 85 个月。来源：腾讯自选股 westock-mcp `data_kline`（us.NDX 日K），截至 2026-12-14 盘中。</p>
+</div>
+<div class="note">
+  <strong>拆开看结构：</strong>从 8,733 点起步，2020 年疫情 V 型反弹直接站上 12,888；2021 年冲到 16,573 后，2022 年加息把指数压回 10,679（几乎回吐 2020 年以来全部涨幅的一半）；2023 年 AI 行情一年涨 53.8% 收复失地，之后 2024、2025 连续两年 20%+ 稳步抬升；2026 年 10 月 6 日见到 31,224.69 点的历史收盘峰值后快速回落。
+</div>
+
+<h2>二、逐年涨跌幅：涨幅集中在两年，波动集中在两年</h2>
+<div class="card">
+  <div class="toggle"><button id="btnChart" class="on" onclick="switchView('chart')">图</button><button id="btnTable" onclick="switchView('table')">表</button></div>
+  <h3 style="margin-top:4px">年度涨跌幅（上年末收盘 → 当年末收盘）</h3>
+  <div id="viewChart"><div id="chartYear" class="chart-sm"></div></div>
+  <div id="viewTable" style="display:none">
+    <table>
+      <thead><tr><th>年份</th><th>起点</th><th>终点</th><th>涨跌幅</th><th>年内最高（盘中）</th><th>年内最低（盘中）</th></tr></thead>
+      <tbody>
+        <tr><td>2020</td><td>8,733.07</td><td>12,888.28</td><td class="up">+47.58%</td><td class="txt">12,925.53（12-29）</td><td class="txt">6,771.91（03-23）</td></tr>
+        <tr><td>2021</td><td>12,888.28</td><td>16,320.08</td><td class="up">+26.63%</td><td class="txt">16,764.86（11-22）</td><td class="txt">12,208.39（03-05）</td></tr>
+        <tr><td>2022</td><td>16,320.08</td><td>10,939.76</td><td class="down">-32.97%</td><td class="txt">16,513.87（01-04）</td><td class="txt">10,440.64（10-13）</td></tr>
+        <tr><td>2023</td><td>10,939.76</td><td>16,825.93</td><td class="up">+53.81%</td><td class="txt">16,969.17（12-28）</td><td class="txt">10,696.42（01-06）</td></tr>
+        <tr><td>2024</td><td>16,825.93</td><td>21,012.17</td><td class="up">+24.88%</td><td class="txt">22,133.22（12-16）</td><td class="txt">16,249.19（01-05）</td></tr>
+        <tr><td>2025</td><td>21,012.17</td><td>25,249.85</td><td class="up">+20.17%</td><td class="txt">26,182.10（10-29）</td><td class="txt">16,542.20（04-07）</td></tr>
+        <tr><td>2026 YTD</td><td>25,249.85</td><td>26,572.40</td><td class="up">+5.24%</td><td class="txt">31,361.37（10-06）</td><td class="txt">22,841.42（03-30）</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="src">来源：腾讯自选股 westock-mcp `data_kline`（us.NDX 日K），截至 2026-12-14 盘中；涨跌幅为价格指数口径。<strong>口径提示：</strong>含股息的全收益口径（XNDX.O）2021—2025 年度涨跌幅为 +27.47%、-32.97%、+53.81%、+24.88%、+20.17%（Wind，经 neodata 引用，需核实原文），与本文价格口径在 2021 年相差约 0.8 个百分点。</p>
+</div>
+<div class="note">
+  7 个年度里 6 涨 1 跌，看上去胜率很高，但收益分布极不均衡：<strong>2020（+47.6%）与 2023（+53.8%）两年贡献了绝大部分复利</strong>，2022 一年 -33% 需要 +49% 才能回本。月度胜率 60.2%、月均 +1.49%，最好单月 +15.64%、最差 -13.37%——"长期向上、路径颠簸"是这段行情最准确的描述。
+</div>
+
+<h2>三、回撤史：涨得多，扛跌也要扛得住</h2>
+<div class="card">
+  <div id="chartDD" class="chart-sm"></div>
+  <p class="src">月末收盘相对历史峰值的回撤（月末口径，故最深值 -33.99% 小于日度口径的 -35.56%）。来源：腾讯自选股 westock-mcp `data_kline`（us.NDX 日K）计算。</p>
+  <table style="margin-top:14px">
+    <thead><tr><th>阶段</th><th>起点 → 终点</th><th>幅度</th><th>历时</th></tr></thead>
+    <tbody>
+      <tr><td>疫情崩盘</td><td class="txt">2020-02-19（9,718.73）→ 2020-03-20（6,994.29）</td><td class="down">-28.03%</td><td>30天</td></tr>
+      <tr><td>加息熊市（史上最深）</td><td class="txt">2021-11-19（16,573.34）→ 2022-12-28（10,679.34）</td><td class="down">-35.56%</td><td>404天</td></tr>
+      <tr><td>关税冲击</td><td class="txt">2025-02-19（22,175.60）→ 2025-04-08（17,090.40）</td><td class="down">-22.93%</td><td>48天</td></tr>
+      <tr><td>当前回撤</td><td class="txt">2026-10-06（31,224.69）→ 2026-12-14（26,572.40）</td><td class="down">-14.90%</td><td>69天</td></tr>
+    </tbody>
+  </table>
+  <p class="src">来源：同上，收盘点位与日期由日K序列计算，截至 2026-12-14 盘中。</p>
+</div>
+<div class="risk">
+  <strong>一个容易被忽略的数字：</strong>2021 年 11 月的峰值，直到 <strong>2023-12-15</strong> 才被重新收复，用时 756 天（约 2 年 1 个月）。也就是说，即便最终涨幅可观，"买在高点后扛两年"是这段行情的真实持有体验。目前从 10 月高点回撤 14.9%，幅度上小于前三次，但尚在演变中。
+</div>
+
+<h2>四、为什么会涨：驱动逻辑换过一次锚</h2>
+<div class="card">
+  <h3>传导链 A｜2020—2021：流动性驱动估值扩张</h3>
+  <div class="chain">
+    <span class="node">美联储无限量QE / 零利率</span><span class="arrow">→</span>
+    <span class="node">无风险利率下行、贴现率降低</span><span class="arrow">→</span>
+    <span class="node hot">长久期成长股估值扩张</span><span class="arrow">→</span>
+    <span class="node">居家办公 / 电商 / 云需求爆发</span><span class="arrow">→</span>
+    <span class="node hot">NDX 权重股齐涨</span>
+  </div>
+  <h3>传导链 B｜2022：同一根链条反向压缩</h3>
+  <div class="chain">
+    <span class="node">通胀高企、全年加息 425bp</span><span class="arrow">→</span>
+    <span class="node">贴现率抬升、股权风险溢价压缩</span><span class="arrow">→</span>
+    <span class="node hot">高估值成长股杀估值</span><span class="arrow">→</span>
+    <span class="node">NDX -32.97%</span>
+  </div>
+  <h3>传导链 C｜2023—2026：AI 产业周期驱动盈利</h3>
+  <div class="chain">
+    <span class="node">ChatGPT / 生成式AI商用</span><span class="arrow">→</span>
+    <span class="node">云厂商资本开支扩张（2024 四大云厂商 2,503 亿美元，+62.6%）</span><span class="arrow">→</span>
+    <span class="node hot">芯片 / 数据中心盈利兑现</span><span class="arrow">→</span>
+    <span class="node">权重股盈利贡献涨幅</span><span class="arrow">→</span>
+    <span class="node hot">指数创新高</span>
+  </div>
+  <p class="src">驱动因素与量化归因来自公开媒体 / 研报检索（Titan FX Research、EBC 金融集团、中金公司、高盛交易员总结、东吴证券、中时新闻网、智通财经等，经 domain_search 汇总），<strong>属非一手来源，需核实原文</strong>；指数点位与涨跌幅均来自腾讯自选股 westock-mcp 日K，未采用二手来源的点位。</p>
+</div>
+<div class="card">
+  <h3>分年度驱动归因</h3>
+  <table>
+    <thead><tr><th>年份</th><th>涨跌幅</th><th>阶段定性</th><th style="text-align:left">核心驱动（媒体/研报口径，需核实原文）</th></tr></thead>
+    <tbody>
+      <tr><td>2020</td><td class="up">+47.58%</td><td>疫情 V 型反弹</td><td class="txt">无限量 QE、零利率；远程办公、电商、流媒体、云计算需求爆发</td></tr>
+      <tr><td>2021</td><td class="up">+26.63%</td><td>流动性牛市延续</td><td class="txt">宽松延续、估值扩张；半导体短缺、电动车、流媒体；年末通胀升温</td></tr>
+      <tr><td>2022</td><td class="down">-32.97%</td><td>加息熊市</td><td class="txt">全年加息 425bp、高通胀、俄乌冲突；估值压缩主导</td></tr>
+      <tr><td>2023</td><td class="up">+53.81%</td><td>AI 强反弹</td><td class="txt">ChatGPT 引爆生成式 AI；英伟达业绩爆发；加息放缓；盈利驱动替代估值扩张</td></tr>
+      <tr><td>2024</td><td class="up">+24.88%</td><td>AI 红利延续</td><td class="txt">四大云厂商资本开支 +62.6%；中金测算涨幅约 68% 由盈利贡献；高盛口径英伟达单独贡献 NDX 约 26% 涨幅；下半年开启降息</td></tr>
+      <tr><td>2025</td><td class="up">+20.17%</td><td>业绩验证期</td><td class="txt">七大科技股贡献 15.15pct / 占全年涨幅 72.14%；4 月 DeepSeek 与"对等关税"冲击回撤约 23% 后 V 型修复</td></tr>
+      <tr><td>2026 YTD</td><td class="up">+5.24%</td><td>高波动验证期</td><td class="txt">上半年半导体领涨；下半年 AI 资本开支回报质疑、巨头财报不及预期，年内三次技术性回调；价值股跑赢成长股</td></tr>
+    </tbody>
+  </table>
+  <p class="src">涨跌幅：腾讯自选股 westock-mcp 日K（截至 2026-12-14 盘中）。驱动：domain_search 检索的媒体 / 研报，非一手来源，需核实原文；其中 2021 +27.47%、2024 +27.6%、2025 逾 21% 等二手数字与本文价格口径不一致，已统一以日K计算值为准。</p>
+</div>
+
+<h2>五、当下位置：涨幅很厚，但结构比 2020 年更集中</h2>
+<div class="card">
+  <ul>
+    <li><strong>累计涨幅与年化：</strong>+204.27%、年化 17.35%（2019-12-31 → 2026-12-14，价格指数口径）。若从 2020 年首个交易日 2020-01-02 起算，累计 +199.50%。</li>
+    <li><strong>驱动换锚：</strong>2020—2021 靠"流动性 + 估值"，2023 年之后靠"AI 产业周期 + 盈利"。东吴证券口径，2024—2025 涨幅中盈利贡献约 60%、估值扩张约 40%（2025-08 研报，需核实原文）。这轮与 2000 年科网泡沫的关键差别在于龙头有实际盈利支撑。</li>
+    <li><strong>集中度风险：</strong>研报口径 AI 六巨头（英伟达、微软、苹果、Alphabet、亚马逊、Meta）在 NDX 权重合计超 40%，高于 2000 年泡沫期约 25% 的集中度；PE-TTM 34.6 倍处 83.6% 历史分位（东吴证券，2025-08 口径，需核实原文）。高集中度 + 高估值，意味着单一权重股的业绩波动会被放大成指数波动。</li>
+    <li><strong>当前状态：</strong>2026 年内振幅 33.74%（22,841.42 — 31,361.37），年内三次技术性回调；10 月 6 日见顶后回撤逾 10%，市场对 AI 资本开支回报周期的质疑是主要压制因素（智通财经 / 新浪，2026，需核实原文）。从 12 月初的 27,610.99（12-03）到 12-14 的 26,572.40，短周期仍在波动区间内。</li>
+  </ul>
+</div>
+<div class="note">
+  <strong>有观点，也有反向声音：</strong>把 2020 年以来的 +204% 简单归因于"科技股永远向上"是错误的归因——其中 2020 与 2023 两段分别由极端宽松与 AI 产业爆发两类不同的一阶驱动造成，2022 年 -33% 说明同一批资产对利率的敏感度从未消失。当下更值得关注的不是"还能不能涨"，而是<strong>盈利兑现能否继续覆盖高估值与高集中度</strong>：若 AI 权重股出现季度级别的增速放缓，指数会面临"盈利放缓 + 估值收缩"的双重压力（东吴证券情景推演，需核实原文）。
+</div>
+<div class="card">
+  <h3>后续观察清单（条件化框架，非操作建议）</h3>
+  <ul>
+    <li>若 AI 权重股资本开支指引继续上修、且云/广告收入同步兑现 → 盈利驱动逻辑仍成立；若资本开支上修但收入指引下修 → 回报质疑可能继续压制估值。</li>
+    <li>若美债收益率明显上行 → 34 倍附近的 PE 对贴现率的敏感度会被放大；反之利率回落则缓解估值压力。</li>
+    <li>观察指数能否收复 2026-10-06 的 31,224.69 点收盘峰值，以及 22,841.42 点年内低点是否构成有效支撑区间；跌破前低意味着 2026 年的高波动格局进一步转向。</li>
+    <li>观察上涨是否扩散到权重股之外：若指数回升但广度未改善，属于少数权重硬拉，历史上（2021 年末、2026 年 10 月）这类结构往往对应脆弱阶段。</li>
+  </ul>
+</div>
+
+<div class="foot">
+  <strong>数据与口径说明</strong><br>
+  1）全部指数点位、涨跌幅、回撤、年化、月度胜率均基于腾讯自选股 westock-mcp `data_kline` 返回的 us.NDX 日K（2019-12-02 至 2026-12-14，共 1,758 个交易日）与 `data_quote` 快照计算，为价格指数、不含股息；年度涨跌幅按"上年末最后交易日收盘 → 当年末最后交易日收盘"计算。<br>
+  2）2026-12-14 数据为美东冬令时盘中快照（北京时间 23:34 对应美东 10:34），非最终收盘；不同时点快照会有 0.06% 以内差异（26,572.40 / 26,588.28）。最近完整收盘为 2026-12-11 的 26,312.85 点。<br>
+  3）驱动因素、盈利贡献、估值分位、权重集中度等来自 domain_search 检索的公开媒体与研报（Titan FX、EBC、中金、高盛、东吴证券、中时新闻网、智通财经、新浪财经、Nasdaq 官网 NDX History 等），属非一手来源，需核实原文；二手来源中与行情口径冲突的数字未采用。<br>
+  4）阶段划分依据为指数序列自身的拐点，叠加公开资料中的宏观/产业事件，属定性归类。
+</div>
+
+<div class="disc">
+  <strong>免责声明</strong>：以上内容基于公开数据和量化分析，仅供参考，不构成投资建议。市场有风险，投资需谨慎。任何投资决策应结合个人风险承受能力、资金状况和投资目标独立判断，必要时咨询持牌专业机构。过往表现不预示未来收益。
+</div>
+
+</div>
+<script>
+var months = ["2019-12","2020-01","2020-02","2020-03","2020-04","2020-05","2020-06","2020-07","2020-08","2020-09","2020-10","2020-11","2020-12","2021-01","2021-02","2021-03","2021-04","2021-05","2021-06","2021-07","2021-08","2021-09","2021-10","2021-11","2021-12","2022-01","2022-02","2022-03","2022-04","2022-05","2022-06","2022-07","2022-08","2022-09","2022-10","2022-11","2022-12","2023-01","2023-02","2023-03","2023-04","2023-05","2023-06","2023-07","2023-08","2023-09","2023-10","2023-11","2023-12","2024-01","2024-02","2024-03","2024-04","2024-05","2024-06","2024-07","2024-08","2024-09","2024-10","2024-11","2024-12","2025-01","2025-02","2025-03","2025-04","2025-05","2025-06","2025-07","2025-08","2025-09","2025-10","2025-11","2025-12","2026-01","2026-02","2026-03","2026-04","2026-05","2026-06","2026-07","2026-08","2026-09","2026-10","2026-11","2026-12"];
+var closes = [8733.07,8991.51,8461.83,7813.50,9000.51,9555.53,10156.85,10905.88,12110.70,11418.06,11052.95,12268.32,12888.28,12925.38,12909.44,13091.44,13860.76,13686.51,14554.80,14959.90,15582.51,14689.62,15850.47,16135.92,16320.08,14930.05,14237.81,14838.49,12854.80,12642.10,11503.72,12947.97,12272.03,10971.22,11405.57,12030.06,10939.76,12101.93,12042.12,13181.35,13245.99,14254.09,15179.21,15757.00,15501.07,14715.24,14409.78,15947.87,16825.93,17137.24,18043.85,18254.69,17440.69,18536.65,19682.87,19362.43,19574.64,20060.69,19890.42,20930.37,21012.17,21478.05,20884.41,19278.45,19571.02,21340.99,22679.01,23218.12,23415.42,24679.99,25858.13,25434.89,25249.85,25552.39,24960.04,23740.19,27452.12,30333.18,30276.35,28274.20,29456.97,30408.50,28384.85,27065.43,26572.40];
+var dds = [0,-2.45,-12.93,-19.60,-7.39,-1.68,-0.52,-0.42,0,-8.07,-11.01,-1.23,0,-4.19,-6.51,-5.19,-1.29,-2.53,-0.12,-1.10,-0.14,-6.29,0,-2.64,-1.53,-9.92,-14.09,-10.47,-22.44,-23.72,-30.59,-21.87,-25.95,-33.80,-31.18,-27.41,-33.99,-26.98,-27.34,-20.47,-20.08,-13.99,-8.41,-4.93,-6.47,-11.21,-13.05,-3.77,-0.48,-2.61,0,-0.46,-4.90,-1.76,-1.14,-6.35,-5.32,-2.97,-3.80,-0.88,-4.91,-2.80,-5.82,-13.06,-11.75,-3.76,0,-0.59,-1.82,-0.33,-1.00,-2.62,-3.33,-2.17,-4.44,-9.11,0,0,-1.25,-7.78,-3.93,-1.05,-9.09,-13.32,-14.90];
+var years = ["2020","2021","2022","2023","2024","2025","2026 YTD"];
+var ychg = [47.58,26.63,-32.97,53.81,24.88,20.17,5.24];
+
+var baseGrid = { left: 62, right: 24, top: 46, bottom: 46 };
+var axisStyle = { axisLine: { lineStyle: { color: '#c9d2dc' } }, axisLabel: { color: '#5b6875', fontSize: 11 } };
+
+var c1 = echarts.init(document.getElementById('chartTrend'));
+c1.setOption({
+  tooltip: { trigger: 'axis', valueFormatter: function (v) { return Number(v).toLocaleString() + ' 点'; } },
+  grid: baseGrid,
+  xAxis: { type: 'category', data: months, axisLine: axisStyle.axisLine, axisLabel: Object.assign({}, axisStyle.axisLabel, { interval: 5 }) },
+  yAxis: { type: 'value', name: '点', scale: true, axisLine: axisStyle.axisLine, axisLabel: axisStyle.axisLabel, splitLine: { lineStyle: { color: '#eef1f5' } } },
+  series: [{
+    name: '月末收盘', type: 'line', data: closes, smooth: true, symbol: 'none',
+    lineStyle: { width: 2.4, color: '#1b3a5c' },
+    areaStyle: { color: 'rgba(27,58,92,0.09)' },
+    markArea: { itemStyle: { color: 'rgba(214,69,69,0.055)' }, data: [
+      [{ name: '疫情V型', xAxis: '2020-01' }, { xAxis: '2020-12' }],
+      [{ name: '加息熊市', xAxis: '2022-01' }, { xAxis: '2022-12' }],
+      [{ name: 'AI产业牛', xAxis: '2023-01' }, { xAxis: '2025-12' }]
+    ] },
+    markPoint: { symbolSize: 44, label: { fontSize: 10 }, data: [
+      { name: '2020疫情底', coord: ['2020-03', 7813.50], value: '20/3', itemStyle: { color: '#1f9d6b' } },
+      { name: '2022熊市底', coord: ['2022-12', 10939.76], value: '22/12', itemStyle: { color: '#1f9d6b' } },
+      { name: '2026年10月见顶', coord: ['2026-10', 28384.85], value: '26/10', itemStyle: { color: '#d64545' } }
+    ] }
+  }]
+});
+
+var c2 = echarts.init(document.getElementById('chartYear'));
+c2.setOption({
+  tooltip: { trigger: 'axis', valueFormatter: function (v) { return v + '%'; } },
+  grid: { left: 56, right: 24, top: 30, bottom: 40 },
+  xAxis: { type: 'category', data: years, axisLine: axisStyle.axisLine, axisLabel: axisStyle.axisLabel },
+  yAxis: { type: 'value', name: '%', axisLine: axisStyle.axisLine, axisLabel: axisStyle.axisLabel, splitLine: { lineStyle: { color: '#eef1f5' } } },
+  series: [{
+    name: '年度涨跌幅', type: 'bar', barWidth: '52%',
+    data: ychg.map(function (v) { return { value: v, itemStyle: { color: v >= 0 ? '#d64545' : '#1f9d6b' } }; }),
+    label: { show: true, position: 'top', formatter: '{c}%', color: '#3a4652', fontSize: 11 }
+  }]
+});
+
+var c3 = echarts.init(document.getElementById('chartDD'));
+c3.setOption({
+  tooltip: { trigger: 'axis', valueFormatter: function (v) { return v + '%'; } },
+  grid: { left: 56, right: 24, top: 30, bottom: 46 },
+  xAxis: { type: 'category', data: months, axisLine: axisStyle.axisLine, axisLabel: Object.assign({}, axisStyle.axisLabel, { interval: 7 }) },
+  yAxis: { type: 'value', name: '回撤 %', max: 0, axisLine: axisStyle.axisLine, axisLabel: axisStyle.axisLabel, splitLine: { lineStyle: { color: '#eef1f5' } } },
+  series: [{
+    name: '月末回撤', type: 'line', data: dds, smooth: true, symbol: 'none',
+    lineStyle: { width: 1.8, color: '#1f9d6b' },
+    areaStyle: { color: 'rgba(31,157,107,0.14)' }
+  }]
+});
+
+function switchView(v) {
+  var isChart = v === 'chart';
+  document.getElementById('viewChart').style.display = isChart ? 'block' : 'none';
+  document.getElementById('viewTable').style.display = isChart ? 'none' : 'block';
+  document.getElementById('btnChart').className = isChart ? 'on' : '';
+  document.getElementById('btnTable').className = isChart ? '' : 'on';
+  if (isChart) { c2.resize(); }
+}
+window.addEventListener('resize', function () { c1.resize(); c2.resize(); c3.resize(); });
+</script>
+</body>
+</html>
