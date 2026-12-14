@@ -10,17 +10,8 @@
     
     
     <url>
-        <loc>https://iexlee.github.io/categories/</loc>
-        <lastmod>2023-08-19T15:53:01.904Z</lastmod>
-        <changefreq>weekly</changefreq>
-        <priority>0.8</priority>
-    </url>
-    
-    
-    
-    <url>
-        <loc>https://iexlee.github.io/contact/</loc>
-        <lastmod>2023-08-19T15:53:01.904Z</lastmod>
+        <loc>https://iexlee.github.io/link/</loc>
+        <lastmod>2026-12-14T16:48:01.500Z</lastmod>
         <changefreq>weekly</changefreq>
         <priority>0.8</priority>
     </url>
@@ -29,7 +20,7 @@
     
     <url>
         <loc>https://iexlee.github.io/friends/</loc>
-        <lastmod>2023-08-19T15:53:01.904Z</lastmod>
+        <lastmod>2026-12-14T16:48:01.494Z</lastmod>
         <changefreq>weekly</changefreq>
         <priority>0.8</priority>
     </url>
@@ -37,8 +28,17 @@
     
     
     <url>
-        <loc>https://iexlee.github.io/link/</loc>
-        <lastmod>2023-08-19T15:53:01.904Z</lastmod>
+        <loc>https://iexlee.github.io/contact/</loc>
+        <lastmod>2026-12-14T16:48:01.491Z</lastmod>
+        <changefreq>weekly</changefreq>
+        <priority>0.8</priority>
+    </url>
+    
+    
+    
+    <url>
+        <loc>https://iexlee.github.io/categories/</loc>
+        <lastmod>2026-12-14T16:48:01.488Z</lastmod>
         <changefreq>weekly</changefreq>
         <priority>0.8</priority>
     </url>

@@ -3,8 +3,22 @@
 
 
     <url>
+        <loc>https://iexlee.github.io/tags/%E7%BE%8E%E8%82%A1/</loc>
+        <lastmod>2026-12-14T16:49:07.701Z</lastmod>
+        <changefreq>weekly</changefreq>
+        <priority>0.2</priority>
+    </url>
+
+    <url>
+        <loc>https://iexlee.github.io/tags/%E7%BA%B3%E6%96%AF%E8%BE%BE%E5%85%8B100/</loc>
+        <lastmod>2026-12-14T16:49:07.701Z</lastmod>
+        <changefreq>weekly</changefreq>
+        <priority>0.2</priority>
+    </url>
+
+    <url>
         <loc>https://iexlee.github.io/tags/Example/</loc>
-        <lastmod>2023-08-19T15:53:01.904Z</lastmod>
+        <lastmod>2026-12-14T16:48:01.482Z</lastmod>
         <changefreq>weekly</changefreq>
         <priority>0.2</priority>
     </url>
